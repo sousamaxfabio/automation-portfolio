@@ -35,6 +35,7 @@ A containerised backend service with authenticated GET/POST endpoints, Pydantic 
 **n8n + OpenAI + Airtable + Gmail**
 
 Extracts invoice information, validates it, routes cases for human approval, checks duplicates, logs outcomes and handles retries and notifications.
+The local invoice-controls lab adds concurrent duplicate tests, an audit trail, and a finance operations report.
 
 [**Explore workflow and evidence →**](invoice-processing-automation/README.md)
 

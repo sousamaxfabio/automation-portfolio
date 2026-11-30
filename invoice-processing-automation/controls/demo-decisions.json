@@ -1,0 +1,8 @@
+[
+  {"supplier_id": "SUP-10", "invoice_number": "INV-101", "amount_cents": 14550, "decision": "approved", "reviewer": "demo-reviewer"},
+  {"supplier_id": "sup-10", "invoice_number": "inv-101", "amount_cents": 14550, "decision": "approved", "reviewer": "demo-reviewer"},
+  {"supplier_id": "SUP-10", "invoice_number": "INV-101", "amount_cents": 17000, "decision": "approved", "reviewer": "demo-reviewer"},
+  {"supplier_id": "SUP-10", "invoice_number": "INV-102", "amount_cents": 5200, "decision": "pending"},
+  {"supplier_id": "SUP-10", "invoice_number": "INV-103", "amount_cents": 3200, "decision": "rejected", "reviewer": "demo-reviewer"},
+  {"supplier_id": "SUP-10", "invoice_number": "INV-104", "amount_cents": -500, "decision": "approved", "reviewer": "demo-reviewer"}
+]

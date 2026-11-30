@@ -6,6 +6,38 @@ A portfolio workflow that processes uploaded invoices while keeping a person in 
 
 **Status:** Reproducible n8n portfolio demonstration using fictional sample invoices. Not a publicly hosted or commercially deployed service.
 
+## Invoice approval controls and reporting lab
+
+The [Python and SQLite lab](controls/) starts from structured human decisions.
+It covers a finance team's handoff from approval to the invoice register.
+It is independent of the n8n export below and runs without service accounts or
+external connections.
+
+```powershell
+python invoice-processing-automation/controls/invoice_controls.py --db invoice-lab.db --report invoice-report.csv
+```
+
+Run the command from the repository root with a fresh lab database to reproduce
+the sample. The six fictional inputs produce one registered invoice worth
+EUR 145.50, one matching duplicate, one same-number amount conflict, one
+pending decision, one rejection, and one invalid amount. The report counts
+**attempts** by outcome and totals only registered amounts. A second run against
+the same database records further attempts while retaining the original invoice.
+
+The database keys invoices by normalized supplier ID and invoice number. A
+uniqueness constraint makes the final registration atomic even when two
+approved submissions arrive together. An amount conflict goes to finance for
+manual review and leaves the original amount intact. Each attempt records an
+audit outcome and reason. The invoice insert rolls back if the audit write fails.
+The submitted reviewer ID is fictional, so a real integration must authenticate
+the decision source before writing to the register.
+
+GitHub Actions runs the [automated tests](controls/test_invoice_controls.py)
+and uploads the CSV. For a Microsoft workflow, map intake to a SharePoint
+list trigger, the decision to Power Automate Approvals, and the CSV to a Power
+Query import. This repository demonstrates the existing n8n workflow and the
+local control layer. The Microsoft setup is a design mapping.
+
 [**View workflow screenshot**](screenshots/workflow-overview.png) · [**Import main workflow**](workflow.json) · [**Import error workflow**](failure-notification-workflow.json) · [**Try sample invoices**](sample-invoices/)
 
 ## Demonstration
